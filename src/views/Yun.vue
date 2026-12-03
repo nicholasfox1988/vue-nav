@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { reactive} from 'vue'
+import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import * as XLSX from 'xlsx'
-import type { ExcelRow } from '../types/yunData'
+import { useYunStore } from '../stores/yun'
 
 const router = useRouter()
+const yunStore = useYunStore()
+const { excelData } = storeToRefs(yunStore)
 
 const back = (): void => {
   router.push('/')
 }
 
-let excelData = reactive<ExcelRow[]>([])
-
 const hideSelectedRows = (): void => {
-  excelData.forEach((element) => {
+  excelData.value.forEach((element) => {
     element.hide = element.tick
   })
 }
 
 const showAll = (): void => {
-  excelData.forEach((element) => {
+  excelData.value.forEach((element) => {
     element.hide = false
   })
 }
@@ -41,24 +41,24 @@ const handleFileChange = async (event: Event): Promise<void> => {
     return
   }
   const sheetRows = XLSX.utils.sheet_to_json(sheet)
-  // console.log(sheetRows)
-  const holdRows=sheetRows.filter((row: any) => row.hold===true || row.account_no.includes('AION'))
-  .sort((a: any, b: any) => a.account_no.localeCompare(b.account_no))
-  // console.log(holdRows)
-  document.getElementById('p')!.innerHTML ='Hold:'+ holdRows.map((row: any) => row.name).join(',')
+  const holdRows = sheetRows.filter((row: any) => row.hold === true || row.account_no.includes('AION'))
+    .sort((a: any, b: any) => a.account_no.localeCompare(b.account_no))
+  yunStore.holdText = 'Hold:' + holdRows.map((row: any) => row.name).join(',')
+
   const midData = sheetRows.map((row: any) => {
-    return{
-      name:row.name,
-      pic:row.pieces,
-      fo:row.fo,
-      no:row.account_no,
-      delivery:row['delivery type'],
-      tick:false,
-      hide:false
+    return {
+      name: row.name,
+      pic: row.pieces,
+      fo: row.fo,
+      no: row.account_no,
+      delivery: row['delivery type'],
+      tick: false,
+      hide: false
     }
   })
-  .sort((a: any, b: any) => a.no.localeCompare(b.no))
-  Object.assign(excelData, midData)
+    .sort((a: any, b: any) => a.no.localeCompare(b.no))
+
+  yunStore.excelData = midData
 }
 </script>
 
@@ -67,7 +67,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
     <div class="box1">
       <button @click="back">← 返回主页</button>
       <input type="file" accept=".xlsx,.xls,.csv" @change="handleFileChange" />
-      <p id="p">Hold:</p>
+      <p id="p">{{ yunStore.holdText }}</p>
     </div>
     <div class="table-container">
       <table id="dataTable">
