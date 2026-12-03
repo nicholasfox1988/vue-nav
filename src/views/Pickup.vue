@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import { reactive} from 'vue'
 import { useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
 import * as XLSX from 'xlsx'
-import type { ExcelRow } from '../types/yunData'
+import { usePickupStore } from '../stores/pickup'
 
 const router = useRouter()
+const pickupStore = usePickupStore()
+const { excelData } = storeToRefs(pickupStore)
 
 const back = (): void => {
   router.push('/')
 }
 
-let excelData = reactive<ExcelRow[]>([])
-
 const hideSelectedRows = (): void => {
-  excelData.forEach((element) => {
+  excelData.value.forEach((element) => {
     element.hide = element.tick
   })
 }
 
 const showAll = (): void => {
-  excelData.forEach((element) => {
+  excelData.value.forEach((element) => {
     element.hide = false
   })
 }
@@ -45,7 +45,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
   const holdRows=sheetRows.filter((row: any) => row.hold===true || row.account_no.includes('AION'))
   .sort((a: any, b: any) => a.account_no.localeCompare(b.account_no))
   // console.log(holdRows)
-  document.getElementById('p')!.innerHTML ='Hold:'+ holdRows.map((row: any) => row.name).join(',')
+  pickupStore.holdText = 'Hold:' + holdRows.map((row: any) => row.name).join(',')
   const midData = sheetRows.map((row: any) => {
     return{
       name:row.name,
@@ -59,7 +59,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
   })
   .filter(row=>row.delivery.toUpperCase()==='K')
   .sort((a,b)=>a.pic-b.pic)
-  Object.assign(excelData, midData)
+  pickupStore.excelData = midData
 }
 </script>
 
@@ -68,7 +68,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
     <div class="box1">
       <button @click="back">← 返回主页</button>
       <input type="file" accept=".xlsx,.xls,.csv" @change="handleFileChange" />
-      <p id="p">Hold:</p>
+      <p id="p">{{ pickupStore.holdText }}</p>
     </div>
     <div class="table-container">
       <table id="dataTable">
