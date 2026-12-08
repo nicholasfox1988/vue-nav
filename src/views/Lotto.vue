@@ -44,7 +44,8 @@ function popNum(shuffled: number[]): number[] {
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     // console.log('shuffled before shuffle:', shuffled);
-    selected.push(shuffled.pop());
+    const number = shuffled.pop()
+    if (number !== undefined) selected.push(number)
   }
 
   return selected.sort((a, b) => a - b)
@@ -64,6 +65,7 @@ function getRandomElements(excludedRange: number[]): number[] {
 }
 
 function refreshResults() {
+  console.clear()
   results.length = 0
 
   const ranges = [
