@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> -->
+  <title>Document</title>
+  <style>
+    input {
+      width: 45%;
+      margin: 0 0 12px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+    }
+
+    button {
+      /* display: block; */
+      width: 45%;
+      margin: 0 0 12px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(39, 174, 96, 0.25);
+    }
+
+    table {
+      border: 1px solid #2e7d32;
+      border-radius: 12px;
+      border-collapse: collapse;
+      /* width: 100%; */
+      /* min-width: 420px; */
+      text-align: center;
+      background: #fff;
+      table-layout: fixed;
+    }
+
+    tr,
+    th,
+    td {
+      border: 2px solid #1d1d1d;
+      padding: 15px;
+    }
+
+    /* 奇数行背景色 */
+    tr:nth-child(odd) {
+      background-color: #ffe4ec;
+    }
+
+    /* 偶数行背景色 */
+    tr:nth-child(even) {
+      background-color: #ffffff;
+    }
+
+    th {
+      background-color: #2e7d32;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    td {
+      font-size: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <input type="text" v-model="deleteItem" placeholder="1,2,3..." id="input" autocomplete="off">
+    <button @click="refreshResults">点击暴富</button>
+    <br>
+    <span>当前去掉的号码:</span>
+    <span>{{ deleteItem }}</span>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <!-- <th>Row</th> -->
+            <th>No1</th>
+            <th>No2</th>
+            <th>No3</th>
+            <th>No4</th>
+            <th>No5</th>
+            <th>No6</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(result, index) in results" :key="index">
+            <!-- <td>{{ index + 1 }}</td> -->
+            <td>{{ result[0] }}</td>
+            <td>{{ result[1] }}</td>
+            <td>{{ result[2] }}</td>
+            <td>{{ result[3] }}</td>
+            <td>{{ result[4] }}</td>
+            <td>{{ result[5] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/vue.js"></script>
+  <script>
+    const app = new Vue({
+      el: '#app',
+      data: {
+        list: Array.from({ length: 40 }, (_, i) => i + 1),
+        a: [
+          [1, 2, 3, 4, 5, 6, 7, 8],
+          [9,10,11,12,13,14,15,16],
+          [17,18,19,20,21,22,23,24],
+          [25,26,27,28,29,30,31,32],
+          [33,34,35,36,37,38,39,40]
+        ],
+        results: [],
+        deleteItem: '',
+        deleteList: []
+      },
+      methods: {
+        popNum(shuffled){
+          let list1=[];
+          while(list1.length < 6){
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            // console.log('shuffled before shuffle:', shuffled);
+            list1.push(shuffled.pop());
+          }
+          return list1;
+        },
+        getRandomElements(arr) {
+          this.deleteList = this.deleteItem.split(',').map(Number).filter(Boolean);
+          const excludeList2 = this.deleteList;
+          const excludeSet = new Set([...arr, ...excludeList2]);
+          const shuffled = [...this.list.filter(item => !excludeSet.has(item))]
+          // 2. Fisher-Yates 随机洗牌算法
+          // console.log('shuffled before shuffle:', shuffled);        
+          // 3. 截取前 6 个不重复的元素
+          const selected = this.popNum(shuffled);
+          // 4. 对这 6 个数字进行升序排序
+          selected.sort((a, b) => a - b);
+          return selected;
+        },
+        refreshResults() {
+          alert('屎上雕花!');
+          console.clear();
+          this.results = [];
+          const list1 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 1));
+          const list2 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 6));
+          const list3 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 11));
+          const list4 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 16));
+          const list5 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 21));
+          const list6 = this.getRandomElements(Array.from({ length:  15}, (_, i) => i + 26));
+          const list7 = this.getRandomElements(Array.from({ length:  10}, (_, i) => i + 1));
+          const list8 = this.getRandomElements(Array.from({ length:  10}, (_, i) => i + 11));
+          const list9 = this.getRandomElements(Array.from({ length:  10}, (_, i) => i + 21));
+          const list10 = this.getRandomElements(Array.from({ length:  10}, (_, i) => i + 31));
+          this.results.push(list1, list2, list3, list4, list5, list6, list7, list8, list9, list10);
+        }
+      }
+    })
+  </script>
+</body>
+
+</html>

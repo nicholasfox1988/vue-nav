@@ -29,9 +29,9 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/Anna.vue')
   },
   {
-    path: '/supabase',
-    name: 'supabase',
-    component: () => import('../views/Supabase.vue')
+    path: '/lotto',
+    name: 'lotto',
+    component: () => import('../views/Lotto.vue')
   },
   // 404 兜底
   {
