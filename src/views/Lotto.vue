@@ -43,7 +43,7 @@ function popNum(shuffled: number[]): number[] {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    // console.log('shuffled before shuffle:', shuffled);
+    console.log('shuffled before shuffle:', shuffled);
     const number = shuffled.pop()
     if (number !== undefined) selected.push(number)
   }
@@ -69,10 +69,12 @@ function refreshResults() {
   results.length = 0
 
   const ranges = [
-    Array.from({ length: 10 }, (_, index) => index + 1),
-    Array.from({ length: 10 }, (_, index) => index + 11),
-    Array.from({ length: 10 }, (_, index) => index + 21),
-    Array.from({ length: 10 }, (_, index) => index + 31),
+    Array.from({ length: 15 }, (_, index) => index + 1),
+    Array.from({ length: 15 }, (_, index) => index + 6),
+    Array.from({ length: 15 }, (_, index) => index + 11),
+    Array.from({ length: 15 }, (_, index) => index + 16),
+    Array.from({ length: 15 }, (_, index) => index + 21),
+    Array.from({ length: 15 }, (_, index) => index + 26),
     [...a[0],...a[1]],
     [...a[0],...a[2]],
     [...a[0],...a[3]],
