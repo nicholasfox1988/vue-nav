@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { ref } from 'vue'
 import * as XLSX from 'xlsx'
 import { usePickupStore } from '../stores/pickup'
 
 const router = useRouter()
 const pickupStore = usePickupStore()
 const { excelData } = storeToRefs(pickupStore)
+const searchName = ref('')
+const searchCountText = ref('未搜索')
 
 const back = (): void => {
   router.push('/')
@@ -61,6 +64,26 @@ const handleFileChange = async (event: Event): Promise<void> => {
   .sort((a,b)=>a.pic-b.pic)
   pickupStore.excelData = midData
 }
+
+const searchPackageCount = (): void => {
+  const name = searchName.value.trim()
+  if (!name) {
+    searchCountText.value = '请输入名字'
+    return
+  }
+
+  const totalCount = excelData.value.reduce((sum, row) => {
+    return row.name === name ? sum + (Number(row.pic) || 0) : sum
+  }, 0)
+
+  if (totalCount !== 0) {
+    searchCountText.value = `《${name}》：${totalCount}`
+  } else {
+    searchCountText.value = `《${name}》：找不到`
+  }
+
+  searchName.value = ''
+}
 </script>
 
 <template>
@@ -77,9 +100,17 @@ const handleFileChange = async (event: Event): Promise<void> => {
             <th>
               <button @dblclick="showAll" @click="hideSelectedRows">O</button>
             </th>
-            <th>name</th>
+            <th>
+              <input
+                v-model="searchName"
+                type="text"
+                class="search"
+                placeholder="搜索..."
+                @keyup.enter="searchPackageCount"
+              />
+            </th>
             <th>pic</th>
-            <th>fo</th>
+            <th><span class="searchCount">{{ searchCountText }}</span></th>
             <th>no</th>
           </tr>
         </thead>
