@@ -134,6 +134,11 @@ const searchPackageCount = (): void => {
 </template>
 
 <style scoped>
+.search {
+  width: 30%;
+  padding: 4px;
+  box-sizing: border-box;
+}
 .page{
   margin: 5vh 0%;
   padding: 0;

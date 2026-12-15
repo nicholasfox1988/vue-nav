@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import * as XLSX from 'xlsx'
 
 import type { ExcelRow } from '../types/shipData'
+import { useK1Store } from '../stores/k1'
 
 const router = useRouter()
 
@@ -11,8 +12,14 @@ const back = (): void => {
   router.push('/')
 }
 
-const excelData = reactive<ExcelRow[]>([])
-let deliveryTotals:object={}
+const k1Store = useK1Store()
+const excelData = k1Store.excelData
+const deliveryTotals = computed<Record<string, number>>(() =>
+  excelData.reduce((totals, row) => {
+    totals[row.delivery] = (totals[row.delivery] || 0) + (Number(row.ctns) || 0)
+    return totals
+  }, {} as Record<string, number>)
+)
 let speakText:string=''
 
 const toDisplayText = (value: unknown): string => {
@@ -116,11 +123,6 @@ const handleFileChange = async (event: Event): Promise<void> => {
     .sort((a, b) => a.delivery.localeCompare(b.delivery, undefined, { sensitivity: 'base' }))
 
   excelData.splice(0, excelData.length, ...processedRows)
-  //将excelData中的delivery字段值作为键，对应的数量作为值，存入deliveryTotals对象中
-  deliveryTotals = excelData.reduce((acc:any, cur:any) => {
-    acc[cur.delivery] = (acc[cur.delivery] || 0) + Number(cur.ctns)
-    return acc
-  }, {} as any)   
 }
 </script>
 
@@ -153,7 +155,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
           <tr>
             <th>px</th>
             <th>
-              <button @dblclick="showAll" @click="hideSelectedRows">点</button>
+              <button @dblclick="showAll" @click="hideSelectedRows">O</button>
             </th>
             <th>delivery</th>
             <th>ctns</th>
