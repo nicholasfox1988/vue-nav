@@ -135,7 +135,7 @@ const searchPackageCount = (): void => {
 
 <style scoped>
 .search {
-  width: 40px;
+  width: 30%;
   padding: 4px;
   box-sizing: border-box;
 }
@@ -153,16 +153,9 @@ const searchPackageCount = (): void => {
 table {
   border-collapse: collapse;
   width: 100%;
-  table-layout: fixed;
+  border-collapse: collapse;
   max-width: 800px;
   margin: 20px 0;
-}
-th:nth-child(2),
-td:nth-child(2) {
-  width: 100px;
-  max-width: 100px;
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 th {
   position: sticky;
