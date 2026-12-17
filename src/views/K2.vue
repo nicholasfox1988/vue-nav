@@ -189,7 +189,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
 }
 .table-container {
   background-color: rgb(192, 255, 243);
-  height: 550px; /* 必须设置容器高度 */
+  height: 1000px; /* 必须设置容器高度 */
   overflow-y: auto;
   position: relative;
   border: 3px solid green;
@@ -233,6 +233,18 @@ input[type='text'] {
   color: #0f172a;
 }
 
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+th:nth-child(3),
+td:nth-child(3) {
+  width: 100px;
+  max-width: 100px;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 th {
   height: 15px;
   position: sticky;
