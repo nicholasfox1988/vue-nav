@@ -28,10 +28,10 @@
           <tr>
             <th>px</th>
             <th><button @dblclick="showAll" @click="hideSelectedRows">O</button></th>
+            <th>d</th>
             <th>name</th>
             <th>pic</th>
             <th>fo</th>
-            <th>delivery</th>
           </tr>
         </thead>
         <tbody>
@@ -43,10 +43,10 @@
           >
             <td>{{ row.px }}</td>
             <td><input v-model="row.tick" type="checkbox" /></td>
+            <td>{{ row.delivery }}</td>
             <td>{{ row.name }}</td>
             <td>{{ row.pic }}</td>
             <td>{{ row.fo }}</td>
-            <td>{{ row.delivery }}</td>
           </tr>
         </tbody>
       </table>
