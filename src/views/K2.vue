@@ -159,9 +159,9 @@ const handleFileChange = async (event: Event): Promise<void> => {
         const orderA = deliveryOrder[deliveryA] ?? 3
         const orderB = deliveryOrder[deliveryB] ?? 3
 
-        if (orderA !== orderB) return orderA - orderB
+        if (orderA !== orderB) return orderB - orderA
         if (orderA === 3 && deliveryA !== deliveryB) {
-          return deliveryA.localeCompare(deliveryB)
+          return deliveryB.localeCompare(deliveryA)
         }
         return a.pic - b.pic
       })
