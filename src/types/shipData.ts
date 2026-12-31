@@ -8,3 +8,13 @@ export interface ExcelRow {
   no: string
   date: string
 }
+
+export interface K1ExcelRow {
+  px: string
+  name: string
+  pic: number
+  fo: string
+  delivery: string
+  tick: boolean
+  hide: boolean
+}
