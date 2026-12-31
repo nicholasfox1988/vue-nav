@@ -59,12 +59,12 @@ import { computed, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import * as XLSX from 'xlsx'
 import { useRouter } from 'vue-router'
-import { useK1Store } from '../stores/k1'
-import type { K1ExcelRow } from '../types/shipData'
+import { useK2Store } from '../stores/k2'
+import type { K2ExcelRow } from '../types/shipData'
 
 const router = useRouter()
-const k1Store = useK1Store()
-const { excelData } = storeToRefs(k1Store)
+const k2Store = useK2Store()
+const { excelData } = storeToRefs(k2Store)
 const searchPx = ref('')
 const searchPxResult = ref('请输入 PX 号码')
 const errorText = ref('')
@@ -134,7 +134,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
     }
 
     const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' })
-    const processedRows: K1ExcelRow[] = rows
+    const processedRows: K2ExcelRow[] = rows
       .map((row) => {
         const fo = toText(row.fo)
         const name = toText(row.name)
@@ -151,7 +151,7 @@ const handleFileChange = async (event: Event): Promise<void> => {
           hide: false,
         }
       })
-      .filter((row): row is K1ExcelRow => row !== null)
+      .filter((row): row is K2ExcelRow => row !== null)
       .sort((a, b) => {
         const deliveryOrder: Record<string, number> = { C: 0, S: 1, K: 2 }
         const deliveryA = a.delivery.trim().toUpperCase()

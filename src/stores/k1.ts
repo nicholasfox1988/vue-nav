@@ -5,5 +5,7 @@ export const useK1Store = defineStore('k1', {
   state: () => ({
     excelData: [] as K1ExcelRow[]
   }),
-  persist: true
+  persist: {
+    key: 'k1-storage'
+  }
 })
